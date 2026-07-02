@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sitio Sao Bento</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">SB</div>
+          <div>
+            <strong>Sitio Sao Bento</strong>
+            <span>Gestao rural</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Navegacao principal">
+          <button class="nav-item is-active" data-view="dashboard" type="button">Painel</button>
+          <button class="nav-item" data-view="expenses" type="button">Gastos</button>
+          <button class="nav-item" data-view="registry" type="button">Cadastros</button>
+          <button class="nav-item" data-view="deliveries" type="button">Entregas</button>
+          <button class="nav-item" data-view="reports" type="button">Relatorios</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Safra atual</p>
+            <h1 id="view-title">Painel</h1>
+          </div>
+          <button class="primary-action" data-open-quick-entry type="button">+ Lancar gasto</button>
+        </header>
+
+        <section class="view is-active" id="dashboard" aria-labelledby="view-title">
+          <div class="summary-grid">
+            <article class="metric income"><span>Receitas</span><strong id="income-total">R$ 0,00</strong></article>
+            <article class="metric expense"><span>Gastos</span><strong id="expense-total">R$ 0,00</strong></article>
+            <article class="metric balance"><span>Resultado</span><strong id="balance-total">R$ 0,00</strong></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-header"><h2>Proximas entregas</h2><button class="ghost-button" data-view-link="deliveries" type="button">Ver</button></div>
+              <div class="list" id="next-deliveries"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header"><h2>Gastos por setor</h2></div>
+              <div class="bars" id="expense-bars"></div>
+            </section>
+            <section class="panel wide">
+              <div class="panel-header"><h2>Movimentos recentes</h2><button class="ghost-button" data-view-link="expenses" type="button">Novo</button></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Data</th><th>Setor</th><th>Descricao</th><th>Valor</th></tr></thead>
+                  <tbody id="recent-entries"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="expenses">
+          <div class="tabs" role="tablist" aria-label="Setores de gastos">
+            <button class="tab is-active" data-tab-group="expenses" data-tab="equipment-expenses" type="button">Equipamentos</button>
+            <button class="tab" data-tab-group="expenses" data-tab="maintenance-expenses" type="button">Manutencao</button>
+            <button class="tab" data-tab-group="expenses" data-tab="input-expenses" type="button">Insumos</button>
+            <button class="tab" data-tab-group="expenses" data-tab="document-expenses" type="button">Documentacao</button>
+          </div>
+
+          <div class="tab-panel is-active" data-tab-panel="expenses" id="equipment-expenses">
+            <div class="split-layout">
+              <form class="panel form-panel expense-form" data-expense-category="Equipamentos">
+                <div class="panel-header"><h2>Gasto com equipamento</h2></div>
+                <label>Equipamento<select name="linkedTo" data-source="equipment"></select></label>
+                <label>Data<input name="date" type="date" required></label>
+                <label>Valor<input name="amount" type="number" min="0" step="0.01" required></label>
+                <label>Descricao<input name="description" placeholder="Diesel, frete, pneu, oleo..." required></label>
+                <button class="primary-action full" type="submit">Salvar gasto</button>
+              </form>
+              <section class="panel"><div class="panel-header"><h2>Historico do setor</h2></div><div class="cards-list" data-expense-list="Equipamentos"></div></section>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="expenses" id="maintenance-expenses">
+            <div class="split-layout">
+              <form class="panel form-panel expense-form" data-expense-category="Manutencao">
+                <div class="panel-header"><h2>Manutencao</h2></div>
+                <label>Equipamento<select name="linkedTo" data-source="equipment"></select></label>
+                <label>Data<input name="date" type="date" required></label>
+                <label>Valor<input name="amount" type="number" min="0" step="0.01" required></label>
+                <label>Descricao<input name="description" placeholder="Revisao, corretiva, pecas..." required></label>
+                <button class="primary-action full" type="submit">Salvar manutencao</button>
+              </form>
+              <section class="panel"><div class="panel-header"><h2>Historico de manutencao</h2></div><div class="cards-list" data-expense-list="Manutencao"></div></section>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="expenses" id="input-expenses">
+            <div class="split-layout">
+              <form class="panel form-panel expense-form" data-expense-category="Insumos">
+                <div class="panel-header"><h2>Compra de insumos</h2></div>
+                <label>Insumo<select name="linkedTo" data-source="inputs"></select></label>
+                <label>Data<input name="date" type="date" required></label>
+                <label>Valor<input name="amount" type="number" min="0" step="0.01" required></label>
+                <label>Descricao<input name="description" placeholder="Adubo, maniva, defensivo..." required></label>
+                <button class="primary-action full" type="submit">Salvar insumo</button>
+              </form>
+              <section class="panel"><div class="panel-header"><h2>Historico de insumos</h2></div><div class="cards-list" data-expense-list="Insumos"></div></section>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="expenses" id="document-expenses">
+            <div class="split-layout">
+              <form class="panel form-panel expense-form" data-expense-category="Documentacao">
+                <div class="panel-header"><h2>Documentacao</h2></div>
+                <label>Referencia<input name="linkedTo" placeholder="IPVA, licenca, nota, taxa..."></label>
+                <label>Data<input name="date" type="date" required></label>
+                <label>Valor<input name="amount" type="number" min="0" step="0.01" required></label>
+                <label>Descricao<input name="description" placeholder="Documento ou taxa paga" required></label>
+                <button class="primary-action full" type="submit">Salvar documento</button>
+              </form>
+              <section class="panel"><div class="panel-header"><h2>Historico de documentacao</h2></div><div class="cards-list" data-expense-list="Documentacao"></div></section>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="registry">
+          <div class="tabs" role="tablist" aria-label="Cadastros">
+            <button class="tab is-active" data-tab-group="registry" data-tab="equipment-registry" type="button">Equipamentos</button>
+            <button class="tab" data-tab-group="registry" data-tab="input-registry" type="button">Insumos</button>
+            <button class="tab" data-tab-group="registry" data-tab="labor-registry" type="button">Mao de obra</button>
+            <button class="tab" data-tab-group="registry" data-tab="supplier-registry" type="button">Fornecedores</button>
+            <button class="tab" data-tab-group="registry" data-tab="client-registry" type="button">Clientes</button>
+          </div>
+
+          <div class="tab-panel is-active" data-tab-panel="registry" id="equipment-registry"><div class="split-layout"><form class="panel form-panel" id="equipment-form"><div class="panel-header"><h2>Equipamento</h2></div><label>Nome<input name="name" placeholder="Caminhao, trator..." required></label><label>Controle<select name="tracking" required><option value="km">Km rodado</option><option value="horas">Hora trabalhada</option><option value="viagens">Viagem</option><option value="manutencoes">Manutencao</option></select></label><label>Medida atual<input name="current" type="number" min="0" step="0.1" placeholder="0"></label><button class="primary-action full" type="submit">Cadastrar equipamento</button></form><section class="panel"><div class="panel-header"><h2>Equipamentos cadastrados</h2></div><div class="cards-list" id="equipment-list"></div></section></div></div>
+          <div class="tab-panel" data-tab-panel="registry" id="input-registry"><div class="split-layout"><form class="panel form-panel" id="input-form"><div class="panel-header"><h2>Insumo</h2></div><label>Nome<input name="name" placeholder="Maniva, adubo, defensivo..." required></label><label>Controle<select name="tracking" required><option value="kg">Quilo</option><option value="litros">Litro</option><option value="unidades">Unidade</option><option value="sacos">Saco</option></select></label><label>Estoque atual<input name="current" type="number" min="0" step="0.1" placeholder="0"></label><button class="primary-action full" type="submit">Cadastrar insumo</button></form><section class="panel"><div class="panel-header"><h2>Insumos cadastrados</h2></div><div class="cards-list" id="input-list"></div></section></div></div>
+          <div class="tab-panel" data-tab-panel="registry" id="labor-registry"><div class="split-layout"><form class="panel form-panel" id="person-form"><div class="panel-header"><h2>Mao de obra</h2></div><label>Nome<input name="name" placeholder="Funcionario, diarista..." required></label><label>Funcao<input name="role" placeholder="Plantio, colheita, motorista..."></label><label>Pagamento<select name="tracking"><option value="diaria">Diaria</option><option value="mensal">Mensal</option><option value="empreita">Empreita</option><option value="hora">Hora</option></select></label><button class="primary-action full" type="submit">Cadastrar pessoa</button></form><section class="panel"><div class="panel-header"><h2>Pessoas cadastradas</h2></div><div class="cards-list" id="person-list"></div></section></div></div>
+          <div class="tab-panel" data-tab-panel="registry" id="supplier-registry"><div class="split-layout"><form class="panel form-panel" id="supplier-form"><div class="panel-header"><h2>Fornecedor</h2></div><label>Nome<input name="name" placeholder="Posto, agropecuaria, oficina..." required></label><label>Telefone<input name="phone" inputmode="tel" placeholder="(00) 00000-0000"></label><label>Tipo<input name="type" placeholder="Combustivel, insumos, oficina..."></label><button class="primary-action full" type="submit">Cadastrar fornecedor</button></form><section class="panel"><div class="panel-header"><h2>Fornecedores cadastrados</h2></div><div class="cards-list" id="supplier-list"></div></section></div></div>
+          <div class="tab-panel" data-tab-panel="registry" id="client-registry"><div class="split-layout"><form class="panel form-panel" id="client-form"><div class="panel-header"><h2>Cliente</h2></div><label>Nome<input name="name" placeholder="Mercado, farinheira, comprador..." required></label><label>Telefone<input name="phone" inputmode="tel" placeholder="(00) 00000-0000"></label><label>Cidade<input name="city" placeholder="Cidade/UF"></label><button class="primary-action full" type="submit">Cadastrar cliente</button></form><section class="panel"><div class="panel-header"><h2>Clientes cadastrados</h2></div><div class="cards-list" id="client-list"></div></section></div></div>
+        </section>
+
+        <section class="view" id="deliveries"><div class="split-layout"><form class="panel form-panel" id="delivery-form"><div class="panel-header"><h2>Programar entrega</h2></div><label>Cliente<select name="client" required></select></label><label>Data<input name="date" type="date" required></label><label>Produto<input name="product" value="Mandioca" required></label><label>Quantidade<input name="quantity" type="number" min="0" step="0.1" required></label><label>Unidade<select name="unit"><option value="kg">kg</option><option value="sacos">sacos</option><option value="ton">ton</option></select></label><label>Valor previsto<input name="amount" type="number" min="0" step="0.01"></label><button class="primary-action full" type="submit">Salvar entrega</button></form><section class="panel"><div class="panel-header"><h2>Agenda</h2></div><div class="cards-list" id="delivery-list"></div></section></div></section>
+
+        <section class="view" id="reports"><div class="report-grid"><section class="panel"><div class="panel-header"><h2>Resumo financeiro</h2><button class="ghost-button" id="export-csv" type="button">Exportar Excel</button></div><dl class="report-list"><div><dt>Total recebido</dt><dd id="report-income">R$ 0,00</dd></div><div><dt>Total gasto</dt><dd id="report-expense">R$ 0,00</dd></div><div><dt>Margem</dt><dd id="report-margin">0%</dd></div></dl></section><section class="panel"><div class="panel-header"><h2>Operacao</h2></div><dl class="report-list"><div><dt>Equipamentos</dt><dd id="report-equipment">0</dd></div><div><dt>Insumos</dt><dd id="report-inputs">0</dd></div><div><dt>Fornecedores</dt><dd id="report-suppliers">0</dd></div><div><dt>Clientes</dt><dd id="report-clients">0</dd></div><div><dt>Entregas abertas</dt><dd id="report-open-deliveries">0</dd></div></dl></section></div></section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navegacao movel"><button class="nav-item is-active" data-view="dashboard" type="button">Painel</button><button class="nav-item" data-view="expenses" type="button">Gastos</button><button class="nav-item" data-view="registry" type="button">Cadastros</button><button class="nav-item" data-view="deliveries" type="button">Entregas</button><button class="nav-item" data-view="reports" type="button">Relatorios</button></nav>
+    <script src="supabaseClient.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
